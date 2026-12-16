@@ -1,0 +1,100 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fan Kontrol" SizeToContent="WidthAndHeight" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Zemin}" Foreground="{DynamicResource Murekkep}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Grid Width="940">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="204"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Durum satırı: şu an ne olduğunu tek cümleyle söyler; gerekince yanında düğmeler çıkar -->
+        <DockPanel Grid.Row="0" Margin="28,0">
+            <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0">
+                <StackPanel x:Name="TestOnerisi" Orientation="Horizontal" Visibility="Collapsed">
+                    <Button x:Name="TestEt" Content="Test et" Tag="ana"/>
+                    <Button x:Name="TestSonra" Content="Sonra" Margin="8,0,0,0"/>
+                </StackPanel>
+                <StackPanel x:Name="TestSorusu" Orientation="Horizontal" Visibility="Collapsed">
+                    <Button x:Name="TestSol" Content="Sol" MinWidth="72" Tag="ana"/>
+                    <Button x:Name="TestSag" Content="Sağ" MinWidth="72" Margin="8,0,0,0" Tag="ana"/>
+                    <Button x:Name="TestVazgec" Content="Vazgeç" Margin="8,0,0,0"/>
+                </StackPanel>
+                <StackPanel x:Name="KurulumOnerisi" Orientation="Horizontal" Visibility="Collapsed">
+                    <Button x:Name="KurEvet" Content="Kur" MinWidth="72" Tag="ana"/>
+                    <Button x:Name="KurHayir" Content="Şimdi değil" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Grid>
+            <Ellipse x:Name="DurumIsigi" Width="9" Height="9" VerticalAlignment="Center" Margin="1,1,10,0"/>
+            <TextBlock x:Name="Durum" VerticalAlignment="Center" FontSize="15" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+
+        <!-- Soğutma şeması: iki fan, aralarındaki bakır ısı boruları ve üzerindeki çipler -->
+        <Border Grid.Row="1" Background="{DynamicResource Govde}" BorderBrush="{DynamicResource Cizgi}" BorderThickness="0,1">
+            <Canvas Width="940" Height="202">
+                <Rectangle x:Name="Boru1" Canvas.Left="250" Canvas.Top="72" Width="440" Height="14"/>
+                <Rectangle x:Name="Boru2" Canvas.Left="250" Canvas.Top="116" Width="440" Height="14"/>
+                <Rectangle Canvas.Left="250" Canvas.Top="75" Width="440" Height="3" Fill="White" Opacity="0.28"/>
+                <Rectangle Canvas.Left="250" Canvas.Top="119" Width="440" Height="3" Fill="White" Opacity="0.28"/>
+
+                <Border x:Name="SolCip" Canvas.Left="353" Canvas.Top="53" Width="104" Height="96" CornerRadius="10" Background="{DynamicResource Yuzey}" BorderBrush="{DynamicResource Cizgi}" BorderThickness="1">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="SolCipAd" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource Soluk}"/>
+                        <TextBlock x:Name="SolCipIsi" HorizontalAlignment="Center" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="27" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+                <Border x:Name="SagCip" Canvas.Left="483" Canvas.Top="53" Width="104" Height="96" CornerRadius="10" Background="{DynamicResource Yuzey}" BorderBrush="{DynamicResource Cizgi}" BorderThickness="1">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="SagCipAd" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource Soluk}"/>
+                        <TextBlock x:Name="SagCipIsi" HorizontalAlignment="Center" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="27" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="SolRotor" Canvas.Left="86" Canvas.Top="17" Width="168" Height="168"/>
+                <Border x:Name="SagRotor" Canvas.Left="686" Canvas.Top="17" Width="168" Height="168"/>
+            </Canvas>
+        </Border>
+
+        <Grid x:Name="Denetimler" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="SolFan" Grid.Column="0"/>
+            <Border Grid.Column="1" BorderBrush="{DynamicResource Cizgi}" BorderThickness="1,0" Padding="18,18,18,20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="32"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="İki fana birden" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <UniformGrid x:Name="Hazirlar" Grid.Row="1" Columns="2" Margin="-3,9,-3,0"/>
+                    <Button x:Name="HepsiOtomatik" Grid.Row="2" Content="Otomatiğe bırak" Margin="0,3,0,0" ToolTip="İki fanı da bilgisayarın kendi ayarına geri verir."/>
+                    <CheckBox x:Name="Birlikte" Grid.Row="3" Content="Kaydırıcılar birlikte" VerticalAlignment="Bottom" Margin="1,14,0,0" ToolTip="Açıkken bir fanda yaptığın değişiklik diğerine de uygulanır."/>
+                </Grid>
+            </Border>
+            <Border x:Name="SagFan" Grid.Column="2"/>
+        </Grid>
+
+        <Border Grid.Row="3" BorderBrush="{DynamicResource Cizgi}" BorderThickness="0,1,0,0" Padding="28,0,18,0">
+            <DockPanel>
+                <Button x:Name="Cikis" DockPanel.Dock="Right" Style="{DynamicResource SadeDugme}" Content="Programı kapat" VerticalAlignment="Center" ToolTip="Program tamamen kapanır, fanlar otomatiğe döner. Pencereyi ✕ ile kapatırsan program arkada çalışmayı sürdürür."/>
+                <Button x:Name="TarafTesti" DockPanel.Dock="Right" Style="{DynamicResource SadeDugme}" Content="Sağ/sol testi" VerticalAlignment="Center" ToolTip="Tek fanı hızlandırır; sesin hangi taraftan geldiğini söyleyince sağ ve sol doğru eşleşir."/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="Kur" Content="Bilgisayara kur" Margin="0,0,26,0" ToolTip="Masaüstüne ve Başlat menüsüne kısayol ekler; Windows açılınca program kendisi başlar ve ayarını uygular."/>
+                    <CheckBox x:Name="Baslangic" Content="Windows açılınca başlat" Margin="0,0,26,0" ToolTip="Bilgisayar açılınca program arkada başlar ve son ayarını uygular."/>
+                    <TextBlock Text="Isı koruması" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Border Background="{DynamicResource Govde}" CornerRadius="8" Padding="2">
+                        <StackPanel x:Name="Koruma" Orientation="Horizontal" ToolTip="İşlemci bu sıcaklığa (ekran kartı 7° altına) ulaşırsa elle ayarlı fanlar soğuyana kadar %100 döner."/>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

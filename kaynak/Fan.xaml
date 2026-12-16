@@ -1,0 +1,61 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Margin="28,18,28,20">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0">
+        <Border DockPanel.Dock="Right" Background="{DynamicResource Govde}" CornerRadius="8" Padding="2">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="Otomatik" Content="Otomatik" ToolTip="Bu fanın hızını bilgisayar ayarlar."/>
+                <RadioButton x:Name="Elle" Content="Elle" ToolTip="Fan senin verdiğin yüzdede sabit döner."/>
+            </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="Ad" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock x:Name="Gorev" Margin="7,0,0,0" VerticalAlignment="Bottom" Foreground="{DynamicResource Soluk}"/>
+        </StackPanel>
+    </DockPanel>
+
+    <Grid Grid.Row="1" Margin="0,6,0,2">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Cursor="IBeam" x:Name="SayiAlani" Background="Transparent">
+            <TextBlock Text="%" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" Foreground="{DynamicResource Soluk}" VerticalAlignment="Bottom" Margin="0,0,3,7"/>
+            <Grid>
+                <TextBox x:Name="Sayi" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="56" FontWeight="SemiBold" MinWidth="40" MaxLength="3"
+                         Background="Transparent" BorderThickness="0" Padding="0" Foreground="{DynamicResource Murekkep}" CaretBrush="{DynamicResource Vurgu}"
+                         SelectionBrush="{DynamicResource Vurgu}" FocusVisualStyle="{x:Null}" VerticalContentAlignment="Center"
+                         ToolTip="Tıklayıp istediğin yüzdeyi yazabilirsin."/>
+                <Border x:Name="SayiCizgi" Height="2" VerticalAlignment="Bottom" Margin="2,0,2,6" Background="{DynamicResource Vurgu}" Visibility="Hidden"/>
+            </Grid>
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock x:Name="Devir" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="DevirBirim" Text="RPM" Margin="5,0,0,1" VerticalAlignment="Bottom" Foreground="{DynamicResource Soluk}"/>
+        </StackPanel>
+    </Grid>
+
+    <DockPanel Grid.Row="2">
+        <RepeatButton x:Name="Eksi" DockPanel.Dock="Left" Style="{DynamicResource AdimDugmesi}" Content="M0,0 H11"/>
+        <RepeatButton x:Name="Arti" DockPanel.Dock="Right" Style="{DynamicResource AdimDugmesi}" Content="M0,5.5 H11 M5.5,0 V11"/>
+        <Slider x:Name="Hiz" Margin="10,0"/>
+    </DockPanel>
+
+    <!-- Topuzun ortası rayın uçlarından 11 px içeride gezdiği için ölçek de o kadar içeriden başlar. -->
+    <Grid Grid.Row="3" Margin="53,2,53,0">
+        <Grid.Resources>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{DynamicResource Soluk}"/>
+                <Setter Property="Width" Value="30"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+            </Style>
+        </Grid.Resources>
+        <TextBlock Text="0" HorizontalAlignment="Left" Margin="-15,0,0,0"/>
+        <TextBlock Text="50" HorizontalAlignment="Center"/>
+        <TextBlock Text="100" HorizontalAlignment="Right" Margin="0,0,-15,0"/>
+    </Grid>
+</Grid>
